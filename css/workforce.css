@@ -1,0 +1,399 @@
+/* ============================================================
+   NeuroCity 2050 — Workforce & Emiratisation CSS
+   Stats bar, programs, policy chart, pathways, partners
+   ============================================================ */
+
+/* ── Hero ────────────────────────────────────────────────────── */
+.workforce-hero {
+  background:
+    radial-gradient(ellipse at 70% 0%, rgba(123, 47, 255, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 100%, rgba(0, 102, 255, 0.08) 0%, transparent 60%);
+}
+
+/* ── Stats Bar ───────────────────────────────────────────────── */
+.stats-bar {
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.15), rgba(123, 47, 255, 0.12));
+  border-top: 1px solid rgba(0, 102, 255, 0.2);
+  border-bottom: 1px solid rgba(123, 47, 255, 0.2);
+  padding: var(--space-xl) 0;
+}
+
+.stats-bar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  text-align: center;
+}
+
+.stats-bar-value {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--color-neon-cyan);
+  letter-spacing: -0.02em;
+  text-shadow: var(--glow-cyan);
+  line-height: 1.1;
+}
+
+.stats-bar-label {
+  font-size: var(--font-size-xsmall);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 6px;
+}
+
+/* Divider between stats */
+.stats-bar-grid > *:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Program Cards ───────────────────────────────────────────── */
+.programs-section {
+  background: var(--color-bg-deep);
+}
+
+.program-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.program-icon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: var(--space-sm);
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.2));
+}
+
+.program-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.program-header h3 {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-h3);
+}
+
+.program-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.program-features li {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  padding-left: var(--space-md);
+  position: relative;
+  line-height: 1.5;
+}
+
+.program-features li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--color-neon-cyan);
+  font-size: 0.65rem;
+  top: 4px;
+  opacity: 0.6;
+}
+
+/* ── Policy Section ──────────────────────────────────────────── */
+.policy-section {
+  background: var(--color-bg-dark);
+}
+
+.policy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: start;
+}
+
+/* Policy Checklist */
+.policy-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.policy-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-left: 2px solid rgba(123, 47, 255, 0.3);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  transition: border-color var(--transition-base), background var(--transition-base);
+}
+
+.policy-list li:hover {
+  border-left-color: var(--color-neon-purple);
+  background: rgba(123, 47, 255, 0.04);
+}
+
+.policy-check {
+  color: var(--color-neon-cyan);
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.policy-list strong {
+  display: block;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  font-size: var(--font-size-small);
+  margin-bottom: 4px;
+}
+
+.policy-list p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Policy Chart */
+.policy-chart {
+  background: var(--color-glass-bg);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.chart-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.chart-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chart-label {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.chart-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  position: relative;
+}
+
+.chart-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--color-neon-purple), var(--color-neon-cyan));
+  transition: width 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.chart-bar-fill.visible {
+  width: var(--target-width, 0%);
+}
+
+.chart-pct {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+  padding-right: 5px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease 1s;
+}
+
+.chart-bar-fill.visible .chart-pct {
+  opacity: 1;
+}
+
+.chart-note {
+  font-size: var(--font-size-xsmall);
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ── Career Pathways ─────────────────────────────────────────── */
+.pathways-section {
+  background: var(--color-bg-deep);
+}
+
+.pathways-track {
+  display: flex;
+  gap: var(--space-lg);
+  overflow-x: auto;
+  padding: var(--space-sm) var(--space-xs) var(--space-lg);
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 212, 255, 0.3) rgba(255, 255, 255, 0.05);
+}
+
+.pathways-track::-webkit-scrollbar {
+  height: 4px;
+}
+.pathways-track::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+.pathways-track::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 4px;
+}
+
+.pathway-card {
+  min-width: 260px;
+  max-width: 280px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.pathway-icon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: var(--space-sm);
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.2));
+}
+
+.pathway-role {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.pathway-salary {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-neon-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+.pathway-salary span {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.pathway-details {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.pathway-details li {
+  font-size: var(--font-size-xsmall);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.pathway-detail-label {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-right: 4px;
+}
+
+.pathway-badge {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* ── Partners Section ────────────────────────────────────────── */
+.partners-section {
+  background: var(--color-bg-dark);
+}
+
+.partners-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  justify-content: center;
+}
+
+.partner-chip {
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-align: center;
+  border-radius: var(--radius-pill);
+  cursor: default;
+  transition: color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+  white-space: nowrap;
+}
+
+.partner-chip:hover {
+  color: var(--color-neon-cyan);
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: var(--glow-cyan);
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .stats-bar-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stats-bar-grid > *:nth-child(2) { border-right: none; }
+}
+
+@media (max-width: 768px) {
+  .policy-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .stats-bar-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .stats-bar-grid > * {
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: var(--space-md);
+  }
+
+  .stats-bar-grid > *:last-child,
+  .stats-bar-grid > *:nth-last-child(2) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-bar-grid { grid-template-columns: 1fr; }
+  .stats-bar-grid > * { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .stats-bar-grid > *:last-child { border-bottom: none; }
+}

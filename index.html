@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NeuroCity 2050 — A Sustainable AI-Powered City for the Future of the UAE" />
+  <title>NeuroCity 2050 — Home</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+  <!-- ── Loading Screen ─────────────────────────────────────── -->
+  <div id="loading-screen" aria-hidden="true">
+    <div id="loading-logo">
+      <span class="logo-highlight">Neuro</span>City 2050
+    </div>
+    <div class="loading-bar-wrap">
+      <div class="loading-bar-fill"></div>
+    </div>
+    <p class="loading-tagline">Initialising Smart City Systems…</p>
+  </div>
+
+  <!-- ── Navigation ─────────────────────────────────────────── -->
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner container">
+      <a href="index.html" class="nav-logo" aria-label="NeuroCity 2050 Home">
+        <span>Neuro</span><span class="logo-accent">City</span>
+        <span class="logo-year">2050</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="workforce.html" class="nav-link">Workforce</a></li>
+        <li><a href="sustainability.html" class="nav-link">Sustainability</a></li>
+        <li><a href="city-layout.html" class="nav-link">City Map</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation menu">
+    <ul class="mobile-nav-links" role="list">
+      <li><a href="index.html" class="mobile-nav-link">Home <span class="arrow">›</span></a></li>
+      <li><a href="about.html" class="mobile-nav-link">About <span class="arrow">›</span></a></li>
+      <li><a href="workforce.html" class="mobile-nav-link">Workforce <span class="arrow">›</span></a></li>
+      <li><a href="sustainability.html" class="mobile-nav-link">Sustainability <span class="arrow">›</span></a></li>
+      <li><a href="city-layout.html" class="mobile-nav-link">City Map <span class="arrow">›</span></a></li>
+    </ul>
+    <div class="mobile-menu-footer"><p>UAE Smart City Initiative</p></div>
+  </div>
+
+  <!-- ── Hero Section ───────────────────────────────────────── -->
+  <section class="hero" id="hero" aria-label="Hero section">
+    <div class="hero-bg" aria-hidden="true">
+      <!-- Photo background -->
+      <img src="gAAn city2.webp" alt="" class="hero-photo" />
+      <div class="hero-photo-overlay"></div>
+      <!-- Glow orbs layered on top -->
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+    </div>
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow hero-animate-1">
+          <span class="eyebrow-dot"></span>
+          UAE Smart City Initiative · Est. 2025
+        </div>
+        <h1 class="heading-hero hero-animate-2">
+          Neuro<span class="text-neon-cyan neon-flicker">City</span>
+          <br />
+          <span class="hero-year">2050</span>
+        </h1>
+        <p class="hero-subtitle hero-animate-3">
+          A Sustainable AI-Powered City<br class="hero-br" />
+          for the Future of the UAE
+        </p>
+        <div class="hero-cta-group hero-animate-4">
+          <a href="city-layout.html" class="btn-primary">
+            Explore the City
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="about.html" class="btn-outline">Our Mission</a>
+        </div>
+        <div class="hero-stats hero-animate-5">
+          <div class="hero-stat">
+            <div class="hero-stat-value">500K<span>+</span></div>
+            <div class="hero-stat-label">Future Residents</div>
+          </div>
+          <div class="hero-stat-divider" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">100<span>%</span></div>
+            <div class="hero-stat-label">Renewable Energy</div>
+          </div>
+          <div class="hero-stat-divider" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">40<span>+</span></div>
+            <div class="hero-stat-label">AI Districts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator hero-animate-5" aria-hidden="true">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── Preview Cards ──────────────────────────────────────── -->
+  <section class="section section-dark preview-section" id="explore" aria-labelledby="preview-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Discover NeuroCity</span>
+        <h2 class="heading-section reveal" id="preview-heading">
+          Built for the Future.<br />Designed for People.
+        </h2>
+        <p class="reveal">
+          Explore every dimension of the world's most advanced smart city —
+          from AI-powered infrastructure to zero-waste sustainability.
+        </p>
+      </div>
+
+      <div class="grid-2 preview-grid stagger-children">
+
+        <!-- Card 1 — About -->
+        <a href="about.html" class="glass-card preview-card reveal" aria-label="Learn about NeuroCity">
+          <div class="preview-card-img">
+            <img src="gran city.avif" alt="NeuroCity futuristic cityscape" />
+          </div>
+          <div class="preview-card-body">
+            <div class="preview-card-top">
+              <svg class="icon-svg icon-blue" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/><rect x="8" y="6" width="2" height="3"/><rect x="14" y="6" width="2" height="3"/><rect x="8" y="12" width="2" height="3"/><rect x="14" y="12" width="2" height="3"/><rect x="10" y="17" width="4" height="5"/></svg>
+              <span class="badge badge-blue">Vision</span>
+            </div>
+            <h3 class="heading-card preview-card-title">About NeuroCity</h3>
+            <p class="preview-card-desc">
+              Discover how NeuroCity redefines the knowledge economy, harnesses AI and robotics,
+              and charts a bold path for UAE's smart future.
+            </p>
+            <div class="preview-card-link">Learn More <span class="link-arrow">→</span></div>
+          </div>
+        </a>
+
+        <!-- Card 2 — Workforce -->
+        <a href="workforce.html" class="glass-card preview-card reveal" aria-label="Explore Workforce and Emiratisation">
+          <div class="preview-card-img">
+            <img src="city green.webp" alt="Smart city with green zones" />
+          </div>
+          <div class="preview-card-body">
+            <div class="preview-card-top">
+              <svg class="icon-svg icon-purple" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="badge badge-purple">People</span>
+            </div>
+            <h3 class="heading-card preview-card-title">Workforce & Emiratisation</h3>
+            <p class="preview-card-desc">
+              See how Emirati youth are empowered through AI universities, MOHRE-aligned
+              training, and next-generation career pathways.
+            </p>
+            <div class="preview-card-link">Explore <span class="link-arrow">→</span></div>
+          </div>
+        </a>
+
+        <!-- Card 3 — Sustainability -->
+        <a href="sustainability.html" class="glass-card preview-card reveal" aria-label="Explore Sustainability">
+          <div class="preview-card-img">
+            <img src="Green image.jfif" alt="Green sustainable city spaces" />
+          </div>
+          <div class="preview-card-body">
+            <div class="preview-card-top">
+              <svg class="icon-svg icon-green" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22C2 22 8 16 12 12C16 8 22 4 22 2C22 2 14 2 10 6C6 10 2 16 2 22Z"/></svg>
+              <span class="badge badge-green">SDG 11 · 13</span>
+            </div>
+            <h3 class="heading-card preview-card-title">Sustainability</h3>
+            <p class="preview-card-desc">
+              100% renewable energy, zero waste systems, autonomous transport, and full
+              alignment with UN Sustainable Development Goals.
+            </p>
+            <div class="preview-card-link">Explore <span class="link-arrow">→</span></div>
+          </div>
+        </a>
+
+        <!-- Card 4 — City Map -->
+        <a href="city-layout.html" class="glass-card preview-card reveal" aria-label="View the City Map">
+          <div class="preview-card-img">
+            <img src="citygreen.webp" alt="NeuroCity aerial layout" />
+          </div>
+          <div class="preview-card-body">
+            <div class="preview-card-top">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span class="badge badge-cyan">Interactive</span>
+            </div>
+            <h3 class="heading-card preview-card-title">City Layout</h3>
+            <p class="preview-card-desc">
+              Navigate an interactive map of NeuroCity's zones — from AI labs and smart
+              homes to green energy hubs and innovation districts.
+            </p>
+            <div class="preview-card-link">View Map <span class="link-arrow">→</span></div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Feature Strip ──────────────────────────────────────── -->
+  <section class="section feature-strip" aria-label="Key features">
+    <div class="container">
+      <div class="feature-strip-grid stagger-children">
+
+        <div class="feature-item reveal-scale">
+          <svg class="icon-svg icon-svg-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          <div class="feature-text">
+            <h4>AI-First Infrastructure</h4>
+            <p>Every system is powered by adaptive machine learning</p>
+          </div>
+        </div>
+
+        <div class="feature-item reveal-scale">
+          <svg class="icon-svg icon-svg-lg icon-green" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          <div class="feature-text">
+            <h4>100% Clean Energy</h4>
+            <p>Solar, wind, and hydrogen power the entire city</p>
+          </div>
+        </div>
+
+        <div class="feature-item reveal-scale">
+          <svg class="icon-svg icon-svg-lg icon-blue" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <div class="feature-text">
+            <h4>Zero-Emission Transport</h4>
+            <p>Fully autonomous, electric mobility network</p>
+          </div>
+        </div>
+
+        <div class="feature-item reveal-scale">
+          <svg class="icon-svg icon-svg-lg icon-purple" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <div class="feature-text">
+            <h4>Emirati-Led Talent</h4>
+            <p>MOHRE-aligned AI education for all citizens</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Call To Action ─────────────────────────────────────── -->
+  <section class="section section-dark cta-section" aria-label="Call to action">
+    <div class="container-narrow text-center">
+      <span class="eyebrow reveal">Ready to Explore?</span>
+      <h2 class="heading-section reveal" style="margin-top:12px;">Step into the City of Tomorrow</h2>
+      <p class="text-muted reveal" style="margin:var(--space-lg) auto;max-width:500px;font-size:1.05rem;line-height:1.7;">
+        Explore the interactive city map, discover how NeuroCity is transforming the UAE,
+        and see the future of sustainable living.
+      </p>
+      <div class="cta-buttons reveal" style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;">
+        <a href="city-layout.html" class="btn-primary">Launch City Map →</a>
+        <a href="about.html" class="btn-outline">Read the Vision</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="workforce.html">Workforce</a>
+        <a href="sustainability.html">Sustainability</a>
+        <a href="city-layout.html">City Map</a>
+      </div>
+      <p>© 2025 NeuroCity 2050 · UAE Smart City Initiative · All rights reserved</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/scroll.js"></script>
+</body>
+</html>

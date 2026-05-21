@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NeuroCity 2050 — Workforce & Emiratisation: AI education, MOHRE policies, Emirati career pathways" />
+  <title>NeuroCity 2050 — Workforce & Emiratisation</title>
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/workforce.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────────── -->
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner container">
+      <a href="index.html" class="nav-logo">
+        <span>Neuro</span><span class="logo-accent">City</span>
+        <span class="logo-year">2050</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="workforce.html" class="nav-link">Workforce</a></li>
+        <li><a href="sustainability.html" class="nav-link">Sustainability</a></li>
+        <li><a href="city-layout.html" class="nav-link">City Map</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-nav-links" role="list">
+      <li><a href="index.html" class="mobile-nav-link">Home <span class="arrow">›</span></a></li>
+      <li><a href="about.html" class="mobile-nav-link">About <span class="arrow">›</span></a></li>
+      <li><a href="workforce.html" class="mobile-nav-link">Workforce <span class="arrow">›</span></a></li>
+      <li><a href="sustainability.html" class="mobile-nav-link">Sustainability <span class="arrow">›</span></a></li>
+      <li><a href="city-layout.html" class="mobile-nav-link">City Map <span class="arrow">›</span></a></li>
+    </ul>
+    <div class="mobile-menu-footer"><p>UAE Smart City Initiative</p></div>
+  </div>
+
+  <!-- ── Page Hero ──────────────────────────────────────────── -->
+  <section class="page-hero workforce-hero" aria-label="Workforce page hero">
+    <div class="container">
+      <div class="page-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep">›</span>
+          <span>Workforce &amp; Emiratisation</span>
+        </nav>
+        <span class="eyebrow hero-animate-1">People First</span>
+        <h1 class="heading-hero hero-animate-2">
+          Workforce &amp;<br />
+          <span class="text-neon-cyan">Emiratisation</span>
+        </h1>
+        <p class="hero-animate-3" style="color:var(--color-text-secondary);font-size:1.15rem;max-width:560px;margin-top:var(--space-lg);line-height:1.7;">
+          Empowering Emirati talent for the AI age through world-class education,
+          MOHRE-aligned policies, and future-proof career pathways.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats Bar ──────────────────────────────────────────── -->
+  <div class="stats-bar reveal">
+    <div class="container">
+      <div class="stats-bar-grid">
+        <div class="stats-bar-item">
+          <div class="stats-bar-value">75%</div>
+          <div class="stats-bar-label">Emiratisation Target</div>
+        </div>
+        <div class="stats-bar-item">
+          <div class="stats-bar-value">50+</div>
+          <div class="stats-bar-label">AI Universities</div>
+        </div>
+        <div class="stats-bar-item">
+          <div class="stats-bar-value">200K+</div>
+          <div class="stats-bar-label">Trained by 2035</div>
+        </div>
+        <div class="stats-bar-item">
+          <div class="stats-bar-value">100%</div>
+          <div class="stats-bar-label">MOHRE Compliant</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Training Programs ──────────────────────────────────── -->
+  <section class="section programs-section" aria-labelledby="programs-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Education Ecosystem</span>
+        <h2 class="heading-section reveal" id="programs-heading">
+          AI Education &amp;<br />Training Programmes
+        </h2>
+        <p class="reveal">
+          A comprehensive ecosystem of government-backed, internationally-recognised
+          programmes prepares every Emirati for the digital economy.
+        </p>
+      </div>
+
+      <div class="grid-3 stagger-children">
+
+        <div class="glass-card program-card reveal">
+          <div class="program-icon" aria-hidden="true">
+            <!-- Graduation cap -->
+            <svg class="icon-svg icon-svg-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="program-header">
+            <h3 class="heading-card">AI University</h3>
+            <span class="badge badge-cyan">Govt Funded</span>
+          </div>
+          <ul class="program-features">
+            <li>10 campuses across NeuroCity</li>
+            <li>50,000 students enrolled</li>
+            <li>World-class faculty from MIT &amp; MBZUAI</li>
+            <li>Arabic-language AI curriculum</li>
+          </ul>
+        </div>
+
+        <div class="glass-card program-card reveal">
+          <div class="program-icon" aria-hidden="true">
+            <!-- Gear/robotics -->
+            <svg class="icon-svg icon-svg-lg icon-purple" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+          <div class="program-header">
+            <h3 class="heading-card">Robotics Training Centres</h3>
+            <span class="badge badge-purple">MOHRE Certified</span>
+          </div>
+          <ul class="program-features">
+            <li>Hands-on robotics labs city-wide</li>
+            <li>Industry partnerships with Boston Dynamics</li>
+            <li>6-month intensive tracks</li>
+            <li>Job placement guaranteed</li>
+          </ul>
+        </div>
+
+        <div class="glass-card program-card reveal">
+          <div class="program-icon" aria-hidden="true">
+            <!-- Laptop/terminal -->
+            <svg class="icon-svg icon-svg-lg icon-green" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+              <polyline points="9 9 12 12 15 9"/>
+            </svg>
+          </div>
+          <div class="program-header">
+            <h3 class="heading-card">Coding Bootcamps</h3>
+            <span class="badge badge-green">Fast-Track</span>
+          </div>
+          <ul class="program-features">
+            <li>12-week intensive programmes</li>
+            <li>Machine learning, cloud, cybersecurity</li>
+            <li>100% online or in-person hybrid</li>
+            <li>Scholarships for Emirati youth</li>
+          </ul>
+        </div>
+
+        <div class="glass-card program-card reveal">
+          <div class="program-icon" aria-hidden="true">
+            <!-- Mobile / device -->
+            <svg class="icon-svg icon-svg-lg icon-blue" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+          </div>
+          <div class="program-header">
+            <h3 class="heading-card">Digital Skills Academy</h3>
+            <span class="badge badge-blue">Lifelong Learning</span>
+          </div>
+          <ul class="program-features">
+            <li>Free to all UAE nationals</li>
+            <li>500+ online micro-credential courses</li>
+            <li>AI, blockchain, data science tracks</li>
+            <li>Recognised by global employers</li>
+          </ul>
+        </div>
+
+        <div class="glass-card program-card reveal">
+          <div class="program-icon" aria-hidden="true">
+            <!-- Wrench / tools -->
+            <svg class="icon-svg icon-svg-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <div class="program-header">
+            <h3 class="heading-card">Vocational Tech Institutes</h3>
+            <span class="badge badge-cyan">MOHRE Certified</span>
+          </div>
+          <ul class="program-features">
+            <li>Smart building maintenance</li>
+            <li>EV and autonomous vehicle technicians</li>
+            <li>Renewable energy specialists</li>
+            <li>Practical qualifications in 12 months</li>
+          </ul>
+        </div>
+
+        <div class="glass-card program-card reveal">
+          <div class="program-icon" aria-hidden="true">
+            <!-- Globe / online -->
+            <svg class="icon-svg icon-svg-lg icon-purple" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div class="program-header">
+            <h3 class="heading-card">Online Micro-Credentials</h3>
+            <span class="badge badge-purple">Flexible</span>
+          </div>
+          <ul class="program-features">
+            <li>Self-paced, mobile-first learning</li>
+            <li>Stackable certificates recognised by MOHRE</li>
+            <li>Available in Arabic, English &amp; Urdu</li>
+            <li>AI-personalised learning paths</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MOHRE Policy Section ───────────────────────────────── -->
+  <section class="section section-dark policy-section" aria-labelledby="policy-heading">
+    <div class="container">
+      <div class="policy-grid">
+        <!-- Text / Policy List -->
+        <div class="reveal-left">
+          <span class="eyebrow">MOHRE Framework</span>
+          <h2 class="heading-section" id="policy-heading" style="margin-top:var(--space-md);">
+            Built on Robust<br />
+            <span class="text-neon-purple">Policy Foundations</span>
+          </h2>
+          <div class="divider"></div>
+          <p style="color:var(--color-text-secondary);line-height:1.8;margin-bottom:var(--space-xl);">
+            NeuroCity's workforce strategy is fully aligned with the Ministry of
+            Human Resources &amp; Emiratisation (MOHRE) directives, ensuring sustainable
+            employment growth for UAE nationals.
+          </p>
+          <ul class="policy-list">
+            <li>
+              <span class="policy-check">✓</span>
+              <div>
+                <strong>Nafis Programme Integration</strong>
+                <p>Nafis subsidies and incentives channel government support directly to Emirati employees and their employers</p>
+              </div>
+            </li>
+            <li>
+              <span class="policy-check">✓</span>
+              <div>
+                <strong>Private Sector Quotas</strong>
+                <p>All NeuroCity private companies are mandated to maintain Emiratisation rates aligned with MOHRE sector targets</p>
+              </div>
+            </li>
+            <li>
+              <span class="policy-check">✓</span>
+              <div>
+                <strong>Penalty &amp; Incentive Framework</strong>
+                <p>Non-compliant firms face progressive financial penalties; exceeding quotas earns tax benefits and government contracts</p>
+              </div>
+            </li>
+            <li>
+              <span class="policy-check">✓</span>
+              <div>
+                <strong>Salary Support &amp; Benefits</strong>
+                <p>MOHRE-aligned salary supplements and comprehensive benefits packages attract top Emirati talent to tech careers</p>
+              </div>
+            </li>
+            <li>
+              <span class="policy-check">✓</span>
+              <div>
+                <strong>Real-Time Compliance Monitoring</strong>
+                <p>AI-powered dashboards track Emiratisation rates across all 12,000+ NeuroCity businesses in real time</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Chart -->
+        <div class="policy-chart reveal-right">
+          <h3 class="heading-card" style="margin-bottom:var(--space-xl);">
+            Emiratisation Rate by Sector
+          </h3>
+          <div class="chart-bars">
+            <div class="chart-bar-item">
+              <div class="chart-label">AI &amp; Technology</div>
+              <div class="chart-track">
+                <div class="chart-bar-fill" data-width="82">
+                  <span class="chart-pct">82%</span>
+                </div>
+              </div>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-label">Healthcare</div>
+              <div class="chart-track">
+                <div class="chart-bar-fill" data-width="76">
+                  <span class="chart-pct">76%</span>
+                </div>
+              </div>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-label">Education</div>
+              <div class="chart-track">
+                <div class="chart-bar-fill" data-width="90">
+                  <span class="chart-pct">90%</span>
+                </div>
+              </div>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-label">Green Energy</div>
+              <div class="chart-track">
+                <div class="chart-bar-fill" data-width="68">
+                  <span class="chart-pct">68%</span>
+                </div>
+              </div>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-label">Finance &amp; Fintech</div>
+              <div class="chart-track">
+                <div class="chart-bar-fill" data-width="72">
+                  <span class="chart-pct">72%</span>
+                </div>
+              </div>
+            </div>
+            <div class="chart-bar-item">
+              <div class="chart-label">Smart Infrastructure</div>
+              <div class="chart-track">
+                <div class="chart-bar-fill" data-width="60">
+                  <span class="chart-pct">60%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="chart-note">
+            Target: 75% across all sectors by 2035 · MOHRE Annual Report 2024
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Career Pathways ────────────────────────────────────── -->
+  <section class="section pathways-section" aria-labelledby="pathways-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Future Careers</span>
+        <h2 class="heading-section reveal" id="pathways-heading">Career Pathways</h2>
+        <p class="reveal">
+          High-growth, high-value careers waiting for the next generation of Emiratis.
+          <span style="color:var(--color-text-muted);"> Swipe to explore →</span>
+        </p>
+      </div>
+
+      <div class="pathways-track reveal" role="list" aria-label="Career pathways">
+
+        <div class="pathway-card glass-card" role="listitem">
+          <div class="pathway-icon" aria-hidden="true">
+            <!-- CPU / AI brain -->
+            <svg class="icon-svg icon-svg-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2"/>
+              <rect x="9" y="9" width="6" height="6" rx="1"/>
+              <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
+              <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+              <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/>
+              <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
+            </svg>
+          </div>
+          <h3 class="pathway-role">AI Engineer</h3>
+          <div class="pathway-salary">AED 35,000–65,000 <span>/month</span></div>
+          <ul class="pathway-details">
+            <li><span class="pathway-detail-label">Degree:</span> AI University — B.Sc. Computer Science</li>
+            <li><span class="pathway-detail-label">Growth:</span> +340% by 2035</li>
+            <li><span class="pathway-detail-label">Employers:</span> ADNOC, G42, Injazat</li>
+          </ul>
+          <span class="badge badge-cyan pathway-badge">High Demand</span>
+        </div>
+
+        <div class="pathway-card glass-card" role="listitem">
+          <div class="pathway-icon" aria-hidden="true">
+            <!-- Bar chart -->
+            <svg class="icon-svg icon-svg-lg icon-blue" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+              <line x1="2" y1="20" x2="22" y2="20"/>
+            </svg>
+          </div>
+          <h3 class="pathway-role">Data Scientist</h3>
+          <div class="pathway-salary">AED 30,000–55,000 <span>/month</span></div>
+          <ul class="pathway-details">
+            <li><span class="pathway-detail-label">Degree:</span> B.Sc. Data Science or Statistics</li>
+            <li><span class="pathway-detail-label">Growth:</span> +280% by 2035</li>
+            <li><span class="pathway-detail-label">Employers:</span> Abu Dhabi Digital Authority</li>
+          </ul>
+          <span class="badge badge-blue pathway-badge">Fast Growing</span>
+        </div>
+
+        <div class="pathway-card glass-card" role="listitem">
+          <div class="pathway-icon" aria-hidden="true">
+            <!-- Gear (robotics) -->
+            <svg class="icon-svg icon-svg-lg icon-purple" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+          <h3 class="pathway-role">Robotics Specialist</h3>
+          <div class="pathway-salary">AED 28,000–50,000 <span>/month</span></div>
+          <ul class="pathway-details">
+            <li><span class="pathway-detail-label">Degree:</span> Robotics Training Centre + Diploma</li>
+            <li><span class="pathway-detail-label">Growth:</span> +420% by 2035</li>
+            <li><span class="pathway-detail-label">Employers:</span> Mubadala, EDGE Group</li>
+          </ul>
+          <span class="badge badge-purple pathway-badge">Emerging Role</span>
+        </div>
+
+        <div class="pathway-card glass-card" role="listitem">
+          <div class="pathway-icon" aria-hidden="true">
+            <!-- Building / city planner -->
+            <svg class="icon-svg icon-svg-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 9h18M9 21V9"/>
+            </svg>
+          </div>
+          <h3 class="pathway-role">Smart City Planner</h3>
+          <div class="pathway-salary">AED 32,000–58,000 <span>/month</span></div>
+          <ul class="pathway-details">
+            <li><span class="pathway-detail-label">Degree:</span> M.Sc. Urban Intelligence</li>
+            <li><span class="pathway-detail-label">Growth:</span> +190% by 2035</li>
+            <li><span class="pathway-detail-label">Employers:</span> Abu Dhabi Urban Planning</li>
+          </ul>
+          <span class="badge badge-cyan pathway-badge">Strategic</span>
+        </div>
+
+        <div class="pathway-card glass-card" role="listitem">
+          <div class="pathway-icon" aria-hidden="true">
+            <!-- Lightning / green tech -->
+            <svg class="icon-svg icon-svg-lg icon-green" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h3 class="pathway-role">Green Tech Analyst</h3>
+          <div class="pathway-salary">AED 25,000–45,000 <span>/month</span></div>
+          <ul class="pathway-details">
+            <li><span class="pathway-detail-label">Degree:</span> B.Sc. Renewable Energy Systems</li>
+            <li><span class="pathway-detail-label">Growth:</span> +510% by 2035</li>
+            <li><span class="pathway-detail-label">Employers:</span> Masdar, TAQA</li>
+          </ul>
+          <span class="badge badge-green pathway-badge">Sustainability</span>
+        </div>
+
+        <div class="pathway-card glass-card" role="listitem">
+          <div class="pathway-icon" aria-hidden="true">
+            <!-- Shield / cybersecurity -->
+            <svg class="icon-svg icon-svg-lg icon-blue" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <circle cx="12" cy="16" r="0.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="pathway-role">Cybersecurity Expert</h3>
+          <div class="pathway-salary">AED 38,000–70,000 <span>/month</span></div>
+          <ul class="pathway-details">
+            <li><span class="pathway-detail-label">Degree:</span> Certified Ethical Hacker + B.Sc.</li>
+            <li><span class="pathway-detail-label">Growth:</span> +300% by 2035</li>
+            <li><span class="pathway-detail-label">Employers:</span> UAE Cybersecurity Council</li>
+          </ul>
+          <span class="badge badge-blue pathway-badge">Critical</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Partners ───────────────────────────────────────────── -->
+  <section class="section section-dark partners-section" aria-labelledby="partners-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Institutional Partners</span>
+        <h2 class="heading-section reveal" id="partners-heading">Backed by the Best</h2>
+        <p class="reveal">Government bodies, universities, and global institutions driving Emiratisation forward.</p>
+      </div>
+
+      <div class="partners-grid stagger-children">
+        <div class="partner-chip glass-card reveal-scale">MOHRE</div>
+        <div class="partner-chip glass-card reveal-scale">Nafis</div>
+        <div class="partner-chip glass-card reveal-scale">MBZUAI</div>
+        <div class="partner-chip glass-card reveal-scale">Khalifa University</div>
+        <div class="partner-chip glass-card reveal-scale">UAE Ministry of Education</div>
+        <div class="partner-chip glass-card reveal-scale">Abu Dhabi Digital Authority</div>
+        <div class="partner-chip glass-card reveal-scale">GITEX</div>
+        <div class="partner-chip glass-card reveal-scale">G42 AI</div>
+        <div class="partner-chip glass-card reveal-scale">Mubadala</div>
+        <div class="partner-chip glass-card reveal-scale">ADNOC Digital</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="workforce.html">Workforce</a>
+        <a href="sustainability.html">Sustainability</a>
+        <a href="city-layout.html">City Map</a>
+      </div>
+      <p>© 2025 NeuroCity 2050 · UAE Smart City Initiative · All rights reserved</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/scroll.js"></script>
+</body>
+</html>

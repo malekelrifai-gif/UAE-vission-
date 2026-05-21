@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NeuroCity 2050 Sustainability — 100% Renewable Energy, Zero Waste, SDG 11 & 13" />
+  <title>NeuroCity 2050 — Sustainability</title>
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/sustainability.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────────── -->
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner container">
+      <a href="index.html" class="nav-logo">
+        <span>Neuro</span><span class="logo-accent">City</span>
+        <span class="logo-year">2050</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="workforce.html" class="nav-link">Workforce</a></li>
+        <li><a href="sustainability.html" class="nav-link">Sustainability</a></li>
+        <li><a href="city-layout.html" class="nav-link">City Map</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-nav-links" role="list">
+      <li><a href="index.html" class="mobile-nav-link">Home <span class="arrow">›</span></a></li>
+      <li><a href="about.html" class="mobile-nav-link">About <span class="arrow">›</span></a></li>
+      <li><a href="workforce.html" class="mobile-nav-link">Workforce <span class="arrow">›</span></a></li>
+      <li><a href="sustainability.html" class="mobile-nav-link">Sustainability <span class="arrow">›</span></a></li>
+      <li><a href="city-layout.html" class="mobile-nav-link">City Map <span class="arrow">›</span></a></li>
+    </ul>
+    <div class="mobile-menu-footer"><p>UAE Smart City Initiative</p></div>
+  </div>
+
+  <!-- ── Page Hero ──────────────────────────────────────────── -->
+  <section class="page-hero sustain-hero" aria-label="Sustainability page hero">
+    <!-- Hero background image -->
+    <img src="city green.webp" alt="" class="sustain-hero-photo" />
+    <div class="sustain-hero-overlay"></div>
+    <div class="container">
+      <div class="page-hero-content" style="position:relative;z-index:1;">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep">›</span>
+          <span>Sustainability</span>
+        </nav>
+        <span class="eyebrow hero-animate-1">Planet First</span>
+        <h1 class="heading-hero hero-animate-2">
+          Sustainability<br />
+          <span class="text-neon-green">First</span>
+        </h1>
+        <p class="hero-animate-3" style="color:var(--color-text-secondary);font-size:1.15rem;max-width:620px;margin-top:var(--space-lg);line-height:1.7;">
+          100% Renewable. Zero Waste. Carbon Neutral by 2040.<br />
+          NeuroCity sets the global standard for sustainable urban life.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SDG Banner ────────────────────────────────────────── -->
+  <section class="sdg-banner-section" aria-label="UN SDG alignment">
+    <div class="container">
+      <div class="sdg-banner reveal">
+        <div class="sdg-banner-text">
+          <h3>Aligned with the UN Sustainable Development Goals</h3>
+          <p>NeuroCity 2050 directly implements targets across SDG 11 and SDG 13, providing a replicable model for cities worldwide.</p>
+        </div>
+        <div class="sdg-badges">
+          <div class="sdg-badge" aria-label="SDG 11 — Sustainable Cities and Communities">
+            <div class="sdg-circle" style="background:#fd9d24;">11</div>
+            <div class="sdg-info">
+              <span class="sdg-title">SDG 11</span>
+              <span class="sdg-subtitle">Sustainable Cities &amp; Communities</span>
+            </div>
+          </div>
+          <div class="sdg-badge" aria-label="SDG 13 — Climate Action">
+            <div class="sdg-circle" style="background:#3f7e44;">13</div>
+            <div class="sdg-info">
+              <span class="sdg-title">SDG 13</span>
+              <span class="sdg-subtitle">Climate Action</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Energy Section ────────────────────────────────────── -->
+  <section class="section energy-section" id="energy" aria-labelledby="energy-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Clean Power</span>
+        <h2 class="heading-section reveal" id="energy-heading">
+          100% Renewable Energy Grid
+        </h2>
+        <p class="reveal">
+          A diversified renewable portfolio ensures NeuroCity never depends on fossil fuels —
+          not a single kilowatt from non-renewable sources.
+        </p>
+      </div>
+
+      <div class="grid-3 stagger-children">
+        <!-- Solar -->
+        <div class="glass-card energy-card reveal-scale">
+          <div class="energy-ring" aria-hidden="true">
+            <svg viewBox="0 0 100 100" class="energy-svg">
+              <circle cx="50" cy="50" r="42" class="ring-bg" />
+              <circle cx="50" cy="50" r="42" class="ring-progress" data-percent="70"
+                style="transform: rotate(-90deg); transform-origin: 50% 50%;" />
+            </svg>
+            <div class="energy-pct">70%</div>
+          </div>
+          <!-- Solar icon SVG -->
+          <div class="energy-icon" aria-hidden="true">
+            <svg class="icon-svg icon-svg-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </div>
+          <h3 class="heading-card">Solar Energy</h3>
+          <p>15 GW of photovoltaic arrays blanket NeuroCity's rooftops, roads, and surrounding desert. The largest urban solar installation in the world.</p>
+          <ul class="energy-facts">
+            <li>15 GW installed capacity</li>
+            <li>365 days of peak sunshine</li>
+            <li>Smart grid integration</li>
+          </ul>
+        </div>
+
+        <!-- Wind -->
+        <div class="glass-card energy-card reveal-scale">
+          <div class="energy-ring" aria-hidden="true">
+            <svg viewBox="0 0 100 100" class="energy-svg">
+              <circle cx="50" cy="50" r="42" class="ring-bg" />
+              <circle cx="50" cy="50" r="42" class="ring-progress" data-percent="20"
+                style="transform: rotate(-90deg); transform-origin: 50% 50%;" />
+            </svg>
+            <div class="energy-pct" style="color:var(--color-neon-blue);">20%</div>
+          </div>
+          <!-- Wind icon SVG -->
+          <div class="energy-icon" aria-hidden="true">
+            <svg class="icon-svg icon-svg-lg icon-blue" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+            </svg>
+          </div>
+          <h3 class="heading-card">Wind Energy</h3>
+          <p>320 offshore wind turbines harness Gulf coastal winds. Advanced turbine technology generates maximum output even in low-wind conditions.</p>
+          <ul class="energy-facts">
+            <li>4.5 GW wind capacity</li>
+            <li>320 offshore turbines</li>
+            <li>Zero noise impact on city</li>
+          </ul>
+        </div>
+
+        <!-- Hydrogen -->
+        <div class="glass-card energy-card reveal-scale">
+          <div class="energy-ring" aria-hidden="true">
+            <svg viewBox="0 0 100 100" class="energy-svg">
+              <circle cx="50" cy="50" r="42" class="ring-bg" />
+              <circle cx="50" cy="50" r="42" class="ring-progress" data-percent="10"
+                style="transform: rotate(-90deg); transform-origin: 50% 50%; stroke: var(--color-neon-purple);" />
+            </svg>
+            <div class="energy-pct" style="color:var(--color-neon-purple);">10%</div>
+          </div>
+          <!-- Hydrogen/flask SVG -->
+          <div class="energy-icon" aria-hidden="true">
+            <svg class="icon-svg icon-svg-lg icon-purple" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 3h6l1 7H8L9 3z"/>
+              <path d="M8 10s-3 2.5-3 6a7 7 0 0 0 14 0c0-3.5-3-6-3-6"/>
+              <line x1="10" y1="3" x2="10" y2="10"/>
+              <line x1="14" y1="3" x2="14" y2="10"/>
+            </svg>
+          </div>
+          <h3 class="heading-card">Green Hydrogen</h3>
+          <p>Electrolysis facilities produce green hydrogen from excess solar energy, powering heavy transport, industrial processes, and energy storage.</p>
+          <ul class="energy-facts">
+            <li>2.2 GW hydrogen capacity</li>
+            <li>Seasonal energy storage</li>
+            <li>Zero carbon combustion</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Smart Transport ────────────────────────────────────── -->
+  <section class="section section-dark transport-section" id="transport" aria-labelledby="transport-heading">
+    <div class="container">
+      <div class="transport-grid">
+        <!-- Text -->
+        <div class="reveal-left">
+          <span class="eyebrow">Mobility</span>
+          <h2 class="heading-section" id="transport-heading" style="margin-top:var(--space-md);">
+            Smart &amp;<br />
+            <span class="text-neon-cyan">Zero-Emission Transport</span>
+          </h2>
+          <div class="divider"></div>
+          <p style="color:var(--color-text-secondary);line-height:1.8;margin-bottom:var(--space-xl);">
+            NeuroCity's transport network is entirely electric, autonomous, and connected —
+            eliminating traffic jams, accidents, and emissions simultaneously.
+          </p>
+          <ul class="transport-list">
+            <li>
+              <span class="transport-icon" aria-hidden="true">
+                <!-- Bus -->
+                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="13" rx="2"/>
+                  <path d="M2 10h20M7 18v2M17 18v2"/>
+                  <circle cx="7" cy="15" r="1" fill="currentColor"/>
+                  <circle cx="17" cy="15" r="1" fill="currentColor"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Electric Autonomous Buses</strong>
+                <p>A fleet of 500+ self-driving electric buses operate on-demand city routes, cutting wait times to under 3 minutes.</p>
+              </div>
+            </li>
+            <li>
+              <span class="transport-icon" aria-hidden="true">
+                <!-- Lightning / hyperloop -->
+                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Hyperloop Inter-Zone</strong>
+                <p>Vacuum tube capsules connect every city zone at 600km/h — cross the city in under 4 minutes.</p>
+              </div>
+            </li>
+            <li>
+              <span class="transport-icon" aria-hidden="true">
+                <!-- Drone -->
+                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"/>
+                  <line x1="4" y1="4" x2="8" y2="8"/>
+                  <line x1="20" y1="4" x2="16" y2="8"/>
+                  <line x1="4" y1="20" x2="8" y2="16"/>
+                  <line x1="20" y1="20" x2="16" y2="16"/>
+                  <circle cx="4" cy="4" r="2"/><circle cx="20" cy="4" r="2"/>
+                  <circle cx="4" cy="20" r="2"/><circle cx="20" cy="20" r="2"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Drone Delivery Network</strong>
+                <p>10,000+ delivery drones handle last-mile logistics 24/7, removing ground-level freight vehicles entirely.</p>
+              </div>
+            </li>
+            <li>
+              <span class="transport-icon" aria-hidden="true">
+                <!-- Car / EV pod -->
+                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="8" width="20" height="10" rx="2"/>
+                  <path d="M4 8l3-5h10l3 5"/>
+                  <circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+                </svg>
+              </span>
+              <div>
+                <strong>EV Personal Pods</strong>
+                <p>Shared autonomous EV pods provide door-to-door service, available in under 90 seconds anywhere in the city.</p>
+              </div>
+            </li>
+            <li>
+              <span class="transport-icon" aria-hidden="true">
+                <!-- Bicycle -->
+                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/>
+                  <circle cx="15" cy="6" r="1"/>
+                  <path d="M12 17.5V14l-3-3 4-3.5M6 10l6 4"/>
+                  <path d="M15 6l1.5 4H5.5"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Protected Cycling Network</strong>
+                <p>200km of climate-controlled cycling corridors connect every district, encouraging active mobility year-round.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Animated Road Illustration -->
+        <div class="road-visual reveal-right" aria-hidden="true">
+          <div class="road-label">Autonomous Transport — Live</div>
+          <div class="road-container">
+            <div class="road-surface">
+              <div class="road-markings"></div>
+              <div class="road-vehicle ev-bus">
+                <svg viewBox="0 0 40 20" width="40" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="1" y="4" width="38" height="13" rx="3" fill="rgba(0,102,255,0.7)" stroke="rgba(0,212,255,0.8)" stroke-width="1"/>
+                  <rect x="5" y="6" width="6" height="5" rx="1" fill="rgba(0,212,255,0.4)"/>
+                  <rect x="14" y="6" width="6" height="5" rx="1" fill="rgba(0,212,255,0.4)"/>
+                  <rect x="23" y="6" width="6" height="5" rx="1" fill="rgba(0,212,255,0.4)"/>
+                  <circle cx="8" cy="18" r="2" fill="rgba(0,212,255,0.9)"/>
+                  <circle cx="28" cy="18" r="2" fill="rgba(0,212,255,0.9)"/>
+                </svg>
+              </div>
+              <div class="road-vehicle ev-pod" style="animation-delay:-1.5s; top:42%;">
+                <svg viewBox="0 0 28 16" width="28" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 10 Q4 4 14 4 Q24 4 24 10 L24 13 Q24 14 23 14 L5 14 Q4 14 4 13 Z" fill="rgba(0,212,255,0.7)" stroke="rgba(0,212,255,0.9)" stroke-width="1"/>
+                  <circle cx="8" cy="14" r="2" fill="rgba(255,255,255,0.7)"/>
+                  <circle cx="20" cy="14" r="2" fill="rgba(255,255,255,0.7)"/>
+                </svg>
+              </div>
+              <div class="road-vehicle ev-drone" style="animation-delay:-0.8s; top:15%; animation-duration:3.5s;">
+                <svg viewBox="0 0 24 16" width="24" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="12" cy="8" rx="5" ry="3" fill="rgba(123,47,255,0.7)" stroke="rgba(123,47,255,0.9)" stroke-width="1"/>
+                  <line x1="7" y1="8" x2="2" y2="5" stroke="rgba(123,47,255,0.6)" stroke-width="1.5"/>
+                  <line x1="17" y1="8" x2="22" y2="5" stroke="rgba(123,47,255,0.6)" stroke-width="1.5"/>
+                  <circle cx="2" cy="5" r="2" fill="rgba(123,47,255,0.5)"/>
+                  <circle cx="22" cy="5" r="2" fill="rgba(123,47,255,0.5)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="transport-stats-row">
+            <div class="transport-mini-stat">
+              <div class="tmini-val">95%</div>
+              <div class="tmini-label">Emission Reduction</div>
+            </div>
+            <div class="transport-mini-stat">
+              <div class="tmini-val">&lt;3 min</div>
+              <div class="tmini-label">Max Wait Time</div>
+            </div>
+            <div class="transport-mini-stat">
+              <div class="tmini-val">Zero</div>
+              <div class="tmini-label">Traffic Accidents</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Zero Waste Section ─────────────────────────────────── -->
+  <section class="section waste-section" id="waste" aria-labelledby="waste-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Circular Economy</span>
+        <h2 class="heading-section reveal" id="waste-heading">Zero Waste System</h2>
+        <p class="reveal">NeuroCity sends nothing to landfill. Every material is recovered, reused, or converted to energy.</p>
+      </div>
+
+      <div class="grid-3 stagger-children">
+        <div class="glass-card waste-card reveal-scale">
+          <!-- AI sorting icon -->
+          <div class="waste-icon" aria-hidden="true">
+            <svg class="icon-svg icon-svg-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2"/>
+              <rect x="9" y="9" width="6" height="6" rx="1"/>
+              <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
+              <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+              <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/>
+              <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
+            </svg>
+          </div>
+          <h3 class="heading-card">AI-Powered Sorting</h3>
+          <p style="color:var(--color-text-secondary);font-size:var(--font-size-small);margin:var(--space-sm) 0 var(--space-md);line-height:1.7;">
+            Robotic sorting arms guided by computer vision separate 99.8% of recyclables at source, eliminating human sorting entirely.
+          </p>
+          <div class="waste-stat-row">
+            <div class="waste-stat-num stat-number text-neon-cyan" data-target="99">0</div>
+            <div class="waste-stat-suffix">%<br /><small>Diversion Rate</small></div>
+          </div>
+        </div>
+
+        <div class="glass-card waste-card reveal-scale">
+          <!-- Recycling / circular arrows icon -->
+          <div class="waste-icon" aria-hidden="true">
+            <svg class="icon-svg icon-svg-lg icon-green" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1.5 8.5A7 7 0 0 1 16 4.86M1.5 8.5H6M1.5 8.5V4"/>
+              <path d="M22.5 15.5A7 7 0 0 1 8 19.14M22.5 15.5H18M22.5 15.5V20"/>
+            </svg>
+          </div>
+          <h3 class="heading-card">Circular Economy</h3>
+          <p style="color:var(--color-text-secondary);font-size:var(--font-size-small);margin:var(--space-sm) 0 var(--space-md);line-height:1.7;">
+            Every material — plastics, metals, organics — is reprocessed locally and reintroduced into manufacturing cycles within NeuroCity.
+          </p>
+          <div class="waste-stat-row">
+            <div class="waste-stat-num stat-number text-neon-green" data-target="100">0</div>
+            <div class="waste-stat-suffix">%<br /><small>Materials Recovered</small></div>
+          </div>
+        </div>
+
+        <div class="glass-card waste-card reveal-scale">
+          <!-- Plasma / energy conversion icon -->
+          <div class="waste-icon" aria-hidden="true">
+            <svg class="icon-svg icon-svg-lg icon-purple" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10"/>
+              <path d="M12 2c2 3 3 6.5 3 10"/>
+              <path d="M12 2c-2 3-3 6.5-3 10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M20 4l-2 2m2-2l-2-2m2 2h-4"/>
+            </svg>
+          </div>
+          <h3 class="heading-card">Zero Landfill</h3>
+          <p style="color:var(--color-text-secondary);font-size:var(--font-size-small);margin:var(--space-sm) 0 var(--space-md);line-height:1.7;">
+            Any residual non-recyclable material is converted to clean energy via advanced plasma gasification — no landfill ever.
+          </p>
+          <div class="waste-stat-row">
+            <div class="waste-stat-num stat-number" style="color:var(--color-neon-purple);" data-target="0">0</div>
+            <div class="waste-stat-suffix">kg<br /><small>Annual Landfill Waste</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Climate Impact ─────────────────────────────────────── -->
+  <section class="section section-dark climate-section" id="climate" aria-labelledby="climate-heading">
+    <div class="container-narrow text-center">
+      <span class="eyebrow reveal">Climate Impact</span>
+      <h2 class="heading-section reveal" id="climate-heading" style="margin-top:var(--space-md);">
+        <span class="text-neon-green">12 Million</span><br />
+        Tonnes CO₂ Reduced Per Year
+      </h2>
+      <p class="reveal text-muted" style="font-size:1.05rem;line-height:1.8;margin:var(--space-lg) auto;max-width:540px;">
+        NeuroCity's combined renewable energy, transport, and waste systems offset
+        the equivalent carbon footprint of a conventional city of 1.5 million people.
+      </p>
+
+      <!-- Comparison bars -->
+      <div class="comparison reveal" style="margin-top:var(--space-2xl);">
+        <div class="comparison-row">
+          <div class="comparison-label">Conventional City (equiv. size)</div>
+          <div class="comparison-track">
+            <div class="comparison-bar conventional" style="--tw:100%;">
+              <span>14.2M tonnes</span>
+            </div>
+          </div>
+        </div>
+        <div class="comparison-row">
+          <div class="comparison-label">NeuroCity 2050</div>
+          <div class="comparison-track">
+            <div class="comparison-bar neurocity" style="--tw:15%;">
+              <span>2.2M tonnes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="climate-quote reveal">
+        <p>"NeuroCity 2050 sets the global standard for carbon-neutral urban living."</p>
+        <cite>— UN Environment Programme, 2024</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ── SDG Progress ───────────────────────────────────────── -->
+  <section class="section sdg-progress-section" id="sdgs" aria-labelledby="sdg-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">UN SDG Progress</span>
+        <h2 class="heading-section reveal" id="sdg-heading">Meeting Global Targets</h2>
+        <p class="reveal">Real measurable progress against UN Sustainable Development Goal targets.</p>
+      </div>
+
+      <div class="sdg-progress-grid">
+        <!-- SDG 11 -->
+        <div class="sdg-progress-group reveal-left">
+          <div class="sdg-group-header">
+            <div class="sdg-circle-sm" style="background:#fd9d24;">11</div>
+            <div>
+              <h3 class="heading-card">SDG 11: Sustainable Cities</h3>
+              <p style="color:var(--color-text-muted);font-size:var(--font-size-small);">Inclusive, safe, resilient and sustainable cities</p>
+            </div>
+          </div>
+          <div class="sdg-bars">
+            <div class="sdg-bar-item">
+              <div class="sdg-bar-label">Affordable housing access</div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="95" style="background: linear-gradient(to right, #fd9d24, #ffcd6b);"></div>
+              </div>
+              <span class="sdg-bar-pct">95%</span>
+            </div>
+            <div class="sdg-bar-item">
+              <div class="sdg-bar-label">Public transport coverage</div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="100" style="background: linear-gradient(to right, #fd9d24, #ffcd6b);"></div>
+              </div>
+              <span class="sdg-bar-pct">100%</span>
+            </div>
+            <div class="sdg-bar-item">
+              <div class="sdg-bar-label">Air quality (WHO standard)</div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="100" style="background: linear-gradient(to right, #fd9d24, #ffcd6b);"></div>
+              </div>
+              <span class="sdg-bar-pct">100%</span>
+            </div>
+            <div class="sdg-bar-item">
+              <div class="sdg-bar-label">Green space per capita</div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="88" style="background: linear-gradient(to right, #fd9d24, #ffcd6b);"></div>
+              </div>
+              <span class="sdg-bar-pct">88%</span>
+            </div>
+            <div class="sdg-bar-item">
+              <div class="sdg-bar-label">Disaster resilience index</div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="92" style="background: linear-gradient(to right, #fd9d24, #ffcd6b);"></div>
+              </div>
+              <span class="sdg-bar-pct">92%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SDG 13 -->
+        <div class="sdg-progress-group reveal-right">
+          <div class="sdg-group-header">
+            <div class="sdg-circle-sm" style="background:#3f7e44;">13</div>
+            <div>
+              <h3 class="heading-card">SDG 13: Climate Action</h3>
+              <p style="color:var(--color-text-muted);font-size:var(--font-size-small);">Urgent action to combat climate change and its impacts</p>
+            </div>
+          </div>
+          <div class="sdg-bars">
+            <div class="sdg-bar-item">
+              <div class="sdg-bar-label">Renewable energy share</div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="100" style="background: linear-gradient(to right, #3f7e44, #7acc7e);"></div>
+              </div>
+              <span class="sdg-bar-pct">100%</span>
+            </div>
+            <div class="sdg-bar-item">
+              <div class="sdg-bar-label">Carbon emissions (vs 2020 baseline)</div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="85" style="background: linear-gradient(to right, #3f7e44, #7acc7e);"></div>
+              </div>
+              <span class="sdg-bar-pct">−85%</span>
+            </div>
+            <div class="sdg-bar-item">
+              <div class="sdg-bar-label">Climate resilience infrastructure</div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="96" style="background: linear-gradient(to right, #3f7e44, #7acc7e);"></div>
+              </div>
+              <span class="sdg-bar-pct">96%</span>
+            </div>
+            <div class="sdg-bar-item">
+              <div class="sdg-bar-label">Zero-waste compliance</div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="99" style="background: linear-gradient(to right, #3f7e44, #7acc7e);"></div>
+              </div>
+              <span class="sdg-bar-pct">99%</span>
+            </div>
+            <div class="sdg-bar-item">
+              <div class="sdg-bar-label">Climate literacy in education</div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="100" style="background: linear-gradient(to right, #3f7e44, #7acc7e);"></div>
+              </div>
+              <span class="sdg-bar-pct">100%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="workforce.html">Workforce</a>
+        <a href="sustainability.html">Sustainability</a>
+        <a href="city-layout.html">City Map</a>
+      </div>
+      <p>© 2025 NeuroCity 2050 · UAE Smart City Initiative · All rights reserved</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/scroll.js"></script>
+</body>
+</html>

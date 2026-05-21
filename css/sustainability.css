@@ -1,0 +1,642 @@
+/* ============================================================
+   NeuroCity 2050 — Sustainability Page CSS
+   SDG banner, energy rings, transport, waste, climate, SDG bars
+   ============================================================ */
+
+/* ── Hero ────────────────────────────────────────────────────── */
+.sustain-hero {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(0, 255, 136, 0.09) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(0, 102, 255, 0.07) 0%, transparent 60%);
+  overflow: hidden;
+}
+
+.sustain-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.18;
+  filter: saturate(0.5) brightness(0.65);
+  pointer-events: none;
+}
+
+.sustain-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 20, 10, 0.3) 50%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+  pointer-events: none;
+}
+
+/* Energy icon inside energy card */
+.energy-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.3));
+}
+
+/* Transport icon inside list */
+.transport-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.25));
+}
+
+/* Waste icon inside waste card */
+.waste-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.2));
+}
+
+/* ── SDG Banner ──────────────────────────────────────────────── */
+.sdg-banner-section {
+  padding: var(--space-xl) 0;
+  background: var(--color-bg-dark);
+  border-top: 1px solid rgba(0, 255, 136, 0.1);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+}
+
+.sdg-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+  padding: var(--space-xl);
+  background: rgba(0, 255, 136, 0.04);
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.sdg-banner-text h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+}
+
+.sdg-banner-text p {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+.sdg-badges {
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.sdg-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+}
+
+.sdg-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.sdg-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sdg-title {
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.sdg-subtitle {
+  font-size: var(--font-size-xsmall);
+  color: var(--color-text-secondary);
+  max-width: 140px;
+  line-height: 1.4;
+}
+
+/* ── Energy Section ──────────────────────────────────────────── */
+.energy-section {
+  background: var(--color-bg-deep);
+}
+
+.energy-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-md);
+}
+
+/* SVG Ring */
+.energy-ring {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+}
+
+.energy-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 8;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--color-neon-cyan);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.energy-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-neon-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+.energy-icon {
+  filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.25));
+}
+
+.energy-card h3 {
+  color: var(--color-text-primary);
+}
+
+.energy-card p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+  line-height: 1.7;
+}
+
+.energy-facts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  width: 100%;
+  border-top: 1px solid var(--color-glass-border);
+  padding-top: var(--space-md);
+  margin-top: auto;
+}
+
+.energy-facts li {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  padding-left: var(--space-md);
+  position: relative;
+}
+
+.energy-facts li::before {
+  content: '·';
+  position: absolute;
+  left: 4px;
+  color: var(--color-neon-cyan);
+  font-size: 1.2rem;
+  line-height: 1;
+  top: 1px;
+}
+
+/* ── Transport Section ───────────────────────────────────────── */
+.transport-section {
+  background: var(--color-bg-dark);
+}
+
+.transport-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+
+.transport-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.transport-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-left: 2px solid rgba(0, 212, 255, 0.25);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  transition: border-color var(--transition-base), background var(--transition-base);
+}
+
+.transport-list li:hover {
+  border-left-color: var(--color-neon-cyan);
+  background: rgba(0, 212, 255, 0.03);
+}
+
+.transport-icon {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.2));
+}
+
+.transport-list strong {
+  display: block;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  font-size: var(--font-size-small);
+  margin-bottom: 4px;
+}
+
+.transport-list p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Road Animation */
+.road-visual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.road-label {
+  font-size: var(--font-size-xsmall);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-neon-cyan);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.road-label::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--color-neon-cyan);
+  border-radius: 50%;
+  box-shadow: var(--glow-cyan);
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+.road-container {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-glass-border);
+  background: rgba(10, 10, 15, 0.8);
+  height: 160px;
+  position: relative;
+}
+
+.road-surface {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, transparent 28%, rgba(30, 30, 50, 0.9) 28%, rgba(30, 30, 50, 0.9) 72%, transparent 72%);
+  overflow: hidden;
+}
+
+.road-markings {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.15) 0px, rgba(255, 255, 255, 0.15) 30px,
+    transparent 30px, transparent 60px
+  );
+  transform: translateY(-50%);
+  animation: markingsScroll 1.5s linear infinite;
+}
+
+@keyframes markingsScroll {
+  from { background-position: 0 0; }
+  to   { background-position: -60px 0; }
+}
+
+.road-vehicle {
+  position: absolute;
+  font-size: 1.4rem;
+  animation: driveLocal 4s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.4));
+}
+
+.ev-bus  { top: 33%; animation-duration: 5s; }
+.ev-pod  { top: 50%; animation-duration: 4s; animation-delay: -1.5s; }
+.ev-drone {
+  top: 15%;
+  animation-duration: 3.5s;
+  animation-delay: -0.8s;
+  font-size: 1rem;
+}
+
+.transport-stats-row {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: space-around;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-glass-bg);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-lg);
+}
+
+.transport-mini-stat { text-align: center; }
+
+.tmini-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-neon-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+.tmini-label {
+  font-size: var(--font-size-xsmall);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-top: 3px;
+}
+
+/* ── Waste Section ───────────────────────────────────────────── */
+.waste-section {
+  background: var(--color-bg-deep);
+}
+
+.waste-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.waste-icon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: var(--space-md);
+  filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.2));
+}
+
+.waste-stat-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-top: auto;
+  border-top: 1px solid var(--color-glass-border);
+  padding-top: var(--space-md);
+}
+
+.waste-stat-num {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.waste-stat-suffix {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.3;
+}
+
+.waste-stat-suffix small {
+  font-size: var(--font-size-xsmall);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Climate Section ─────────────────────────────────────────── */
+.climate-section {
+  background: var(--color-bg-dark);
+}
+
+.comparison {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.comparison-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  text-align: left;
+}
+
+.comparison-label {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.comparison-track {
+  height: 36px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+}
+
+.comparison-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  padding-left: var(--space-md);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: #fff;
+  transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.comparison-bar.conventional {
+  background: linear-gradient(to right, #ff4455, #ff6b35);
+}
+
+.comparison-bar.neurocity {
+  background: linear-gradient(to right, #3f7e44, #00ff88);
+}
+
+.comparison.visible .comparison-bar {
+  width: var(--tw, 0%);
+}
+
+/* Make comparison bars animate when .reveal.visible is set on parent */
+.comparison.visible .conventional { width: 100%; }
+.comparison.visible .neurocity    { width: 15%; }
+
+.climate-quote {
+  margin-top: var(--space-2xl);
+  padding: var(--space-xl) var(--space-2xl);
+  border-left: 3px solid var(--color-neon-green);
+  text-align: left;
+  background: rgba(0, 255, 136, 0.03);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.climate-quote p {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--color-text-primary);
+  line-height: 1.7;
+  margin-bottom: var(--space-sm);
+}
+
+.climate-quote cite {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  font-style: normal;
+}
+
+/* ── SDG Progress Bars ───────────────────────────────────────── */
+.sdg-progress-section {
+  background: var(--color-bg-deep);
+}
+
+.sdg-progress-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+}
+
+.sdg-progress-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.sdg-group-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.sdg-circle-sm {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.sdg-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sdg-bar-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: var(--space-sm);
+  row-gap: 6px;
+  align-items: center;
+}
+
+.sdg-bar-label {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.sdg-bar-pct {
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+
+.sdg-bar-item .progress-track {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .transport-grid { grid-template-columns: 1fr; gap: var(--space-2xl); }
+  .sdg-progress-grid { grid-template-columns: 1fr; gap: var(--space-2xl); }
+}
+
+@media (max-width: 768px) {
+  .sdg-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sdg-badges { flex-direction: column; }
+
+  .climate-quote {
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .energy-card { padding: var(--space-lg); }
+}

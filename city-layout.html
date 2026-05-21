@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NeuroCity 2050 Interactive City Map — Explore all zones and districts" />
+  <title>NeuroCity 2050 — City Map</title>
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/city-layout.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────────── -->
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner container">
+      <a href="index.html" class="nav-logo">
+        <span>Neuro</span><span class="logo-accent">City</span>
+        <span class="logo-year">2050</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="workforce.html" class="nav-link">Workforce</a></li>
+        <li><a href="sustainability.html" class="nav-link">Sustainability</a></li>
+        <li><a href="city-layout.html" class="nav-link">City Map</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-nav-links" role="list">
+      <li><a href="index.html" class="mobile-nav-link">Home <span class="arrow">›</span></a></li>
+      <li><a href="about.html" class="mobile-nav-link">About <span class="arrow">›</span></a></li>
+      <li><a href="workforce.html" class="mobile-nav-link">Workforce <span class="arrow">›</span></a></li>
+      <li><a href="sustainability.html" class="mobile-nav-link">Sustainability <span class="arrow">›</span></a></li>
+      <li><a href="city-layout.html" class="mobile-nav-link">City Map <span class="arrow">›</span></a></li>
+    </ul>
+    <div class="mobile-menu-footer"><p>UAE Smart City Initiative</p></div>
+  </div>
+
+  <!-- ── Page Hero ──────────────────────────────────────────── -->
+  <section class="page-hero map-hero" aria-label="City map page hero">
+    <div class="container">
+      <div class="page-hero-content" style="padding-bottom: var(--space-2xl);">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep">›</span>
+          <span>City Map</span>
+        </nav>
+        <span class="eyebrow hero-animate-1">Interactive</span>
+        <h1 class="heading-hero hero-animate-2">
+          City <span class="text-neon-cyan">Layout</span>
+        </h1>
+        <p class="hero-animate-3" style="color:var(--color-text-secondary);font-size:1.1rem;max-width:500px;margin-top:var(--space-md);line-height:1.7;">
+          Click any zone to explore. Hover for quick info.
+          NeuroCity 2050 spans 8 specialised districts across 340 km².
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Map Section ────────────────────────────────────────── -->
+  <section class="map-section" aria-labelledby="map-heading">
+    <div class="container">
+      <!-- Legend -->
+      <div class="map-legend reveal" role="list" aria-label="City zones legend">
+        <div class="legend-item" data-zone="zone-ai-labs" role="listitem" tabindex="0" aria-label="AI Research Labs zone">
+          <div class="legend-dot" style="background:#7b2fff;box-shadow:0 0 6px #7b2fff;"></div>
+          <span>AI Research Labs</span>
+        </div>
+        <div class="legend-item" data-zone="zone-smart-homes" role="listitem" tabindex="0" aria-label="Smart Residential zone">
+          <div class="legend-dot" style="background:#00d4ff;box-shadow:0 0 6px #00d4ff;"></div>
+          <span>Smart Residential</span>
+        </div>
+        <div class="legend-item" data-zone="zone-green-energy" role="listitem" tabindex="0" aria-label="Green Energy Hub zone">
+          <div class="legend-dot" style="background:#00ff88;box-shadow:0 0 6px #00ff88;"></div>
+          <span>Green Energy Hub</span>
+        </div>
+        <div class="legend-item" data-zone="zone-transport" role="listitem" tabindex="0" aria-label="Transport Hub zone">
+          <div class="legend-dot" style="background:#0066ff;box-shadow:0 0 6px #0066ff;"></div>
+          <span>Transport Hub</span>
+        </div>
+        <div class="legend-item" data-zone="zone-commerce" role="listitem" tabindex="0" aria-label="Commerce Zone">
+          <div class="legend-dot" style="background:#ff6b35;box-shadow:0 0 6px #ff6b35;"></div>
+          <span>Innovation Commerce</span>
+        </div>
+        <div class="legend-item" data-zone="zone-education" role="listitem" tabindex="0" aria-label="Education Campus zone">
+          <div class="legend-dot" style="background:#00d4ff;box-shadow:0 0 6px #00d4ff;"></div>
+          <span>Education Campus</span>
+        </div>
+        <div class="legend-item" data-zone="zone-healthcare" role="listitem" tabindex="0" aria-label="Healthcare District zone">
+          <div class="legend-dot" style="background:#ff2d9b;box-shadow:0 0 6px #ff2d9b;"></div>
+          <span>Healthcare District</span>
+        </div>
+        <div class="legend-item" data-zone="zone-park" role="listitem" tabindex="0" aria-label="Green Spaces zone">
+          <div class="legend-dot" style="background:#39d353;box-shadow:0 0 6px #39d353;"></div>
+          <span>Green Spaces</span>
+        </div>
+      </div>
+
+      <!-- SVG Map -->
+      <div class="map-wrapper reveal">
+        <h2 id="map-heading" class="sr-only">Interactive City Map</h2>
+
+        <!-- Compass Rose -->
+        <div class="map-compass" aria-hidden="true">
+          <div class="compass-n">N</div>
+          <div class="compass-arrow">↑</div>
+        </div>
+
+        <!-- SVG -->
+        <svg
+          id="city-map"
+          viewBox="0 0 1000 700"
+          preserveAspectRatio="xMidYMid meet"
+          role="img"
+          aria-label="NeuroCity 2050 interactive zone map"
+        >
+          <!-- ── Background ────────────────────────────────── -->
+          <defs>
+            <radialGradient id="bgGrad" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#0d0d20" />
+              <stop offset="100%" stop-color="#050508" />
+            </radialGradient>
+            <filter id="glow-filter">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+              <feMerge>
+                <feMergeNode in="coloredBlur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <!-- Zone fill gradients -->
+            <linearGradient id="grad-ai" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7b2fff" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#5500cc" stop-opacity="0.2" />
+            </linearGradient>
+            <linearGradient id="grad-home" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="#0066ff" stop-opacity="0.15" />
+            </linearGradient>
+            <linearGradient id="grad-energy" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00ff88" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#00aa55" stop-opacity="0.18" />
+            </linearGradient>
+            <linearGradient id="grad-transport" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0066ff" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#0044aa" stop-opacity="0.18" />
+            </linearGradient>
+            <linearGradient id="grad-commerce" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff6b35" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#cc4400" stop-opacity="0.18" />
+            </linearGradient>
+            <linearGradient id="grad-education" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="#005588" stop-opacity="0.15" />
+            </linearGradient>
+            <linearGradient id="grad-health" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff2d9b" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#aa0066" stop-opacity="0.18" />
+            </linearGradient>
+            <linearGradient id="grad-park" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#39d353" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#1a8c2a" stop-opacity="0.18" />
+            </linearGradient>
+          </defs>
+
+          <!-- Background -->
+          <rect width="1000" height="700" fill="url(#bgGrad)" />
+
+          <!-- ── Grid Lines ─────────────────────────────────── -->
+          <g id="grid-lines" opacity="0.06" stroke="#00d4ff" stroke-width="0.5">
+            <!-- Verticals -->
+            <line x1="100" y1="0" x2="100" y2="700" />
+            <line x1="200" y1="0" x2="200" y2="700" />
+            <line x1="300" y1="0" x2="300" y2="700" />
+            <line x1="400" y1="0" x2="400" y2="700" />
+            <line x1="500" y1="0" x2="500" y2="700" />
+            <line x1="600" y1="0" x2="600" y2="700" />
+            <line x1="700" y1="0" x2="700" y2="700" />
+            <line x1="800" y1="0" x2="800" y2="700" />
+            <line x1="900" y1="0" x2="900" y2="700" />
+            <!-- Horizontals -->
+            <line x1="0" y1="100" x2="1000" y2="100" />
+            <line x1="0" y1="200" x2="1000" y2="200" />
+            <line x1="0" y1="300" x2="1000" y2="300" />
+            <line x1="0" y1="400" x2="1000" y2="400" />
+            <line x1="0" y1="500" x2="1000" y2="500" />
+            <line x1="0" y1="600" x2="1000" y2="600" />
+          </g>
+
+          <!-- ── Road Network ───────────────────────────────── -->
+          <g id="roads" fill="none" stroke="#1a1a2e" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Main ring road -->
+            <path d="M 80 350 Q 80 20 500 20 Q 940 20 940 350 Q 940 680 500 680 Q 80 680 80 350 Z"
+              stroke="#1e2240" stroke-width="14" fill="none" />
+            <!-- Horizontal arteries -->
+            <line x1="80" y1="250" x2="940" y2="250" stroke="#161830" stroke-width="10" />
+            <line x1="80" y1="380" x2="940" y2="380" stroke="#161830" stroke-width="10" />
+            <line x1="80" y1="490" x2="940" y2="490" stroke="#161830" stroke-width="8" />
+            <!-- Vertical arteries -->
+            <line x1="300" y1="20" x2="300" y2="680" stroke="#161830" stroke-width="10" />
+            <line x1="500" y1="20" x2="500" y2="680" stroke="#161830" stroke-width="10" />
+            <line x1="660" y1="20" x2="660" y2="680" stroke="#161830" stroke-width="8" />
+            <!-- Diagonal connectors -->
+            <path d="M 190 50 Q 240 280 300 380" stroke="#161830" stroke-width="7" />
+            <path d="M 800 50 Q 760 280 660 380" stroke="#161830" stroke-width="7" />
+          </g>
+
+          <!-- Road glows -->
+          <g fill="none" opacity="0.12">
+            <line x1="80" y1="250" x2="940" y2="250" stroke="#00d4ff" stroke-width="3" />
+            <line x1="80" y1="380" x2="940" y2="380" stroke="#0066ff" stroke-width="3" />
+            <line x1="300" y1="20" x2="300" y2="680" stroke="#00d4ff" stroke-width="3" />
+            <line x1="500" y1="20" x2="500" y2="680" stroke="#00d4ff" stroke-width="3" />
+          </g>
+
+          <!-- ── ZONE: AI Research Labs ──────────────────────── -->
+          <g id="zone-ai-labs" class="city-zone">
+            <rect x="82" y="55" width="208" height="175" rx="12"
+              fill="url(#grad-ai)" stroke="#7b2fff" stroke-width="1.5" />
+            <!-- Inner detail -->
+            <rect x="94" y="68" width="60" height="40" rx="6" fill="rgba(123,47,255,0.15)" stroke="rgba(123,47,255,0.3)" stroke-width="1" />
+            <rect x="162" y="68" width="55" height="40" rx="6" fill="rgba(123,47,255,0.1)" stroke="rgba(123,47,255,0.25)" stroke-width="1" />
+            <rect x="224" y="68" width="52" height="40" rx="6" fill="rgba(123,47,255,0.1)" stroke="rgba(123,47,255,0.25)" stroke-width="1" />
+            <rect x="94" y="116" width="182" height="30" rx="5" fill="rgba(123,47,255,0.08)" stroke="rgba(123,47,255,0.2)" stroke-width="1" />
+            <!-- Zone icon: CPU/chip (text label) -->
+            <text x="187" y="178" text-anchor="middle" font-size="11" font-weight="700"
+              fill="rgba(123,47,255,0.9)" filter="url(#glow-filter)"
+              font-family="'Space Grotesk', sans-serif" letter-spacing="1">AI</text>
+            <!-- Label -->
+            <text x="186" y="202" text-anchor="middle" font-size="11" font-weight="700"
+              fill="#a86fff" letter-spacing="0.5" font-family="'Space Grotesk', sans-serif">AI RESEARCH LABS</text>
+          </g>
+
+          <!-- ── ZONE: Education Campus ─────────────────────── -->
+          <g id="zone-education" class="city-zone">
+            <rect x="60" y="292" width="200" height="195" rx="12"
+              fill="url(#grad-education)" stroke="#00d4ff" stroke-width="1.5" />
+            <!-- Inner: buildings -->
+            <rect x="72" y="305" width="55" height="70" rx="5" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.25)" stroke-width="1" />
+            <rect x="134" y="320" width="45" height="55" rx="5" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.2)" stroke-width="1" />
+            <rect x="186" y="305" width="60" height="70" rx="5" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.25)" stroke-width="1" />
+            <rect x="72" y="385" width="174" height="30" rx="5" fill="rgba(0,212,255,0.07)" stroke="rgba(0,212,255,0.15)" stroke-width="1" />
+            <!-- Zone label text -->
+            <text x="161" y="445" text-anchor="middle" font-size="11" font-weight="700"
+              fill="rgba(0,212,255,0.85)" filter="url(#glow-filter)"
+              font-family="'Space Grotesk', sans-serif" letter-spacing="1">EDU</text>
+            <!-- Label -->
+            <text x="160" y="466" text-anchor="middle" font-size="11" font-weight="700"
+              fill="#66ddff" letter-spacing="0.5" font-family="'Space Grotesk', sans-serif">EDUCATION CAMPUS</text>
+          </g>
+
+          <!-- ── ZONE: Smart Residential ────────────────────── -->
+          <g id="zone-smart-homes" class="city-zone">
+            <rect x="322" y="95" width="215" height="220" rx="12"
+              fill="url(#grad-home)" stroke="#00d4ff" stroke-width="1.5" />
+            <!-- Residential blocks pattern -->
+            <rect x="334" y="108" width="45" height="45" rx="5" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.2)" stroke-width="1" />
+            <rect x="386" y="108" width="45" height="45" rx="5" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.18)" stroke-width="1" />
+            <rect x="438" y="108" width="45" height="45" rx="5" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.2)" stroke-width="1" />
+            <rect x="490" y="108" width="38" height="45" rx="5" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.18)" stroke-width="1" />
+            <rect x="334" y="160" width="45" height="45" rx="5" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.18)" stroke-width="1" />
+            <rect x="386" y="160" width="45" height="45" rx="5" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.2)" stroke-width="1" />
+            <rect x="438" y="160" width="45" height="45" rx="5" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.18)" stroke-width="1" />
+            <rect x="490" y="160" width="38" height="45" rx="5" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.2)" stroke-width="1" />
+            <rect x="334" y="212" width="194" height="30" rx="5" fill="rgba(0,212,255,0.07)" stroke="rgba(0,212,255,0.15)" stroke-width="1" />
+            <!-- Zone label text -->
+            <text x="430" y="268" text-anchor="middle" font-size="11" font-weight="700"
+              fill="rgba(0,212,255,0.85)" filter="url(#glow-filter)"
+              font-family="'Space Grotesk', sans-serif" letter-spacing="1">RES</text>
+            <!-- Label -->
+            <text x="430" y="292" text-anchor="middle" font-size="11" font-weight="700"
+              fill="#66ddff" letter-spacing="0.5" font-family="'Space Grotesk', sans-serif">SMART RESIDENTIAL</text>
+          </g>
+
+          <!-- ── ZONE: Transport Hub ─────────────────────────── -->
+          <g id="zone-transport" class="city-zone">
+            <rect x="365" y="295" width="238" height="178" rx="12"
+              fill="url(#grad-transport)" stroke="#0066ff" stroke-width="1.5" />
+            <!-- Track lines -->
+            <line x1="365" y1="355" x2="603" y2="355" stroke="rgba(0,102,255,0.4)" stroke-width="2" stroke-dasharray="8,4" />
+            <line x1="365" y1="415" x2="603" y2="415" stroke="rgba(0,102,255,0.3)" stroke-width="2" stroke-dasharray="6,4" />
+            <line x1="440" y1="295" x2="440" y2="473" stroke="rgba(0,102,255,0.3)" stroke-width="2" stroke-dasharray="6,4" />
+            <line x1="540" y1="295" x2="540" y2="473" stroke="rgba(0,102,255,0.3)" stroke-width="2" stroke-dasharray="6,4" />
+            <!-- Stations -->
+            <circle cx="440" cy="355" r="8" fill="rgba(0,102,255,0.6)" stroke="#0066ff" stroke-width="1.5" />
+            <circle cx="540" cy="355" r="8" fill="rgba(0,102,255,0.6)" stroke="#0066ff" stroke-width="1.5" />
+            <circle cx="440" cy="415" r="8" fill="rgba(0,102,255,0.5)" stroke="#0066ff" stroke-width="1.5" />
+            <circle cx="540" cy="415" r="8" fill="rgba(0,102,255,0.5)" stroke="#0066ff" stroke-width="1.5" />
+            <!-- Zone label text -->
+            <text x="484" y="443" text-anchor="middle" font-size="11" font-weight="700"
+              fill="rgba(0,102,255,0.9)" filter="url(#glow-filter)"
+              font-family="'Space Grotesk', sans-serif" letter-spacing="1">HUB</text>
+            <!-- Label -->
+            <text x="484" y="462" text-anchor="middle" font-size="11" font-weight="700"
+              fill="#5599ff" letter-spacing="0.5" font-family="'Space Grotesk', sans-serif">TRANSPORT HUB</text>
+          </g>
+
+          <!-- ── ZONE: Innovation Commerce ──────────────────── -->
+          <g id="zone-commerce" class="city-zone">
+            <rect x="282" y="502" width="315" height="158" rx="12"
+              fill="url(#grad-commerce)" stroke="#ff6b35" stroke-width="1.5" />
+            <!-- Towers -->
+            <rect x="296" y="515" width="30" height="80" rx="4" fill="rgba(255,107,53,0.2)" stroke="rgba(255,107,53,0.35)" stroke-width="1" />
+            <rect x="332" y="505" width="35" height="90" rx="4" fill="rgba(255,107,53,0.25)" stroke="rgba(255,107,53,0.4)" stroke-width="1" />
+            <rect x="373" y="515" width="28" height="75" rx="4" fill="rgba(255,107,53,0.18)" stroke="rgba(255,107,53,0.3)" stroke-width="1" />
+            <rect x="432" y="508" width="38" height="87" rx="4" fill="rgba(255,107,53,0.22)" stroke="rgba(255,107,53,0.38)" stroke-width="1" />
+            <rect x="476" y="518" width="30" height="72" rx="4" fill="rgba(255,107,53,0.18)" stroke="rgba(255,107,53,0.3)" stroke-width="1" />
+            <rect x="514" y="510" width="36" height="85" rx="4" fill="rgba(255,107,53,0.22)" stroke="rgba(255,107,53,0.38)" stroke-width="1" />
+            <rect x="556" y="518" width="28" height="72" rx="4" fill="rgba(255,107,53,0.18)" stroke="rgba(255,107,53,0.3)" stroke-width="1" />
+            <!-- Zone label text -->
+            <text x="439" y="628" text-anchor="middle" font-size="11" font-weight="700"
+              fill="rgba(255,107,53,0.9)" filter="url(#glow-filter)"
+              font-family="'Space Grotesk', sans-serif" letter-spacing="1">COM</text>
+            <!-- Label -->
+            <text x="439" y="648" text-anchor="middle" font-size="11" font-weight="700"
+              fill="#ff9966" letter-spacing="0.5" font-family="'Space Grotesk', sans-serif">INNOVATION COMMERCE</text>
+          </g>
+
+          <!-- ── ZONE: Green Energy Hub ──────────────────────── -->
+          <g id="zone-green-energy" class="city-zone">
+            <rect x="668" y="48" width="240" height="200" rx="12"
+              fill="url(#grad-energy)" stroke="#00ff88" stroke-width="1.5" />
+            <!-- Solar panel pattern -->
+            <rect x="680" y="60" width="30" height="22" rx="3" fill="rgba(0,255,136,0.2)" stroke="rgba(0,255,136,0.4)" stroke-width="1" />
+            <rect x="716" y="60" width="30" height="22" rx="3" fill="rgba(0,255,136,0.2)" stroke="rgba(0,255,136,0.4)" stroke-width="1" />
+            <rect x="752" y="60" width="30" height="22" rx="3" fill="rgba(0,255,136,0.2)" stroke="rgba(0,255,136,0.4)" stroke-width="1" />
+            <rect x="788" y="60" width="30" height="22" rx="3" fill="rgba(0,255,136,0.18)" stroke="rgba(0,255,136,0.35)" stroke-width="1" />
+            <rect x="824" y="60" width="30" height="22" rx="3" fill="rgba(0,255,136,0.18)" stroke="rgba(0,255,136,0.35)" stroke-width="1" />
+            <rect x="860" y="60" width="38" height="22" rx="3" fill="rgba(0,255,136,0.2)" stroke="rgba(0,255,136,0.4)" stroke-width="1" />
+
+            <rect x="680" y="90" width="30" height="22" rx="3" fill="rgba(0,255,136,0.18)" stroke="rgba(0,255,136,0.35)" stroke-width="1" />
+            <rect x="716" y="90" width="30" height="22" rx="3" fill="rgba(0,255,136,0.2)" stroke="rgba(0,255,136,0.4)" stroke-width="1" />
+            <rect x="752" y="90" width="30" height="22" rx="3" fill="rgba(0,255,136,0.2)" stroke="rgba(0,255,136,0.4)" stroke-width="1" />
+            <rect x="788" y="90" width="30" height="22" rx="3" fill="rgba(0,255,136,0.18)" stroke="rgba(0,255,136,0.35)" stroke-width="1" />
+            <rect x="824" y="90" width="30" height="22" rx="3" fill="rgba(0,255,136,0.2)" stroke="rgba(0,255,136,0.4)" stroke-width="1" />
+            <rect x="860" y="90" width="38" height="22" rx="3" fill="rgba(0,255,136,0.18)" stroke="rgba(0,255,136,0.35)" stroke-width="1" />
+
+            <!-- Wind turbines (circles + lines) -->
+            <circle cx="700" cy="164" r="16" fill="none" stroke="rgba(0,255,136,0.4)" stroke-width="1" />
+            <circle cx="700" cy="164" r="4" fill="rgba(0,255,136,0.6)" />
+            <line x1="700" y1="148" x2="700" y2="132" stroke="rgba(0,255,136,0.5)" stroke-width="1.5" />
+            <line x1="714" y1="172" x2="726" y2="180" stroke="rgba(0,255,136,0.5)" stroke-width="1.5" />
+            <line x1="686" y1="172" x2="674" y2="180" stroke="rgba(0,255,136,0.5)" stroke-width="1.5" />
+
+            <circle cx="790" cy="168" r="16" fill="none" stroke="rgba(0,255,136,0.4)" stroke-width="1" />
+            <circle cx="790" cy="168" r="4" fill="rgba(0,255,136,0.6)" />
+            <line x1="790" y1="152" x2="790" y2="136" stroke="rgba(0,255,136,0.5)" stroke-width="1.5" />
+            <line x1="804" y1="176" x2="816" y2="184" stroke="rgba(0,255,136,0.5)" stroke-width="1.5" />
+            <line x1="776" y1="176" x2="764" y2="184" stroke="rgba(0,255,136,0.5)" stroke-width="1.5" />
+
+            <circle cx="876" cy="164" r="14" fill="none" stroke="rgba(0,255,136,0.4)" stroke-width="1" />
+            <circle cx="876" cy="164" r="4" fill="rgba(0,255,136,0.6)" />
+            <line x1="876" y1="150" x2="876" y2="136" stroke="rgba(0,255,136,0.5)" stroke-width="1.5" />
+            <line x1="888" y1="171" x2="898" y2="178" stroke="rgba(0,255,136,0.5)" stroke-width="1.5" />
+            <line x1="864" y1="171" x2="854" y2="178" stroke="rgba(0,255,136,0.5)" stroke-width="1.5" />
+
+            <!-- Zone label text -->
+            <text x="788" y="218" text-anchor="middle" font-size="11" font-weight="700"
+              fill="rgba(0,255,136,0.85)" filter="url(#glow-filter)"
+              font-family="'Space Grotesk', sans-serif" letter-spacing="1">PWR</text>
+            <!-- Label -->
+            <text x="788" y="236" text-anchor="middle" font-size="11" font-weight="700"
+              fill="#66ffaa" letter-spacing="0.5" font-family="'Space Grotesk', sans-serif">GREEN ENERGY HUB</text>
+          </g>
+
+          <!-- ── ZONE: Healthcare District ───────────────────── -->
+          <g id="zone-healthcare" class="city-zone">
+            <rect x="642" y="292" width="218" height="188" rx="12"
+              fill="url(#grad-health)" stroke="#ff2d9b" stroke-width="1.5" />
+            <!-- Hospital cross -->
+            <rect x="710" y="320" width="80" height="15" rx="4" fill="rgba(255,45,155,0.4)" stroke="rgba(255,45,155,0.5)" stroke-width="1" />
+            <rect x="742" y="305" width="16" height="45" rx="4" fill="rgba(255,45,155,0.4)" stroke="rgba(255,45,155,0.5)" stroke-width="1" />
+            <!-- Building -->
+            <rect x="654" y="315" width="50" height="100" rx="6" fill="rgba(255,45,155,0.15)" stroke="rgba(255,45,155,0.3)" stroke-width="1" />
+            <rect x="660" y="325" width="14" height="14" rx="2" fill="rgba(255,45,155,0.25)" stroke="rgba(255,45,155,0.4)" stroke-width="1" />
+            <rect x="680" y="325" width="14" height="14" rx="2" fill="rgba(255,45,155,0.2)" stroke="rgba(255,45,155,0.35)" stroke-width="1" />
+            <rect x="660" y="346" width="14" height="14" rx="2" fill="rgba(255,45,155,0.2)" stroke="rgba(255,45,155,0.35)" stroke-width="1" />
+            <rect x="680" y="346" width="14" height="14" rx="2" fill="rgba(255,45,155,0.25)" stroke="rgba(255,45,155,0.4)" stroke-width="1" />
+            <!-- Zone label text -->
+            <text x="751" y="435" text-anchor="middle" font-size="11" font-weight="700"
+              fill="rgba(255,45,155,0.85)" filter="url(#glow-filter)"
+              font-family="'Space Grotesk', sans-serif" letter-spacing="1">MED</text>
+            <!-- Label -->
+            <text x="751" y="456" text-anchor="middle" font-size="11" font-weight="700"
+              fill="#ff77bb" letter-spacing="0.5" font-family="'Space Grotesk', sans-serif">HEALTHCARE DISTRICT</text>
+          </g>
+
+          <!-- ── ZONE: Bio-Integrated Green Spaces ───────────── -->
+          <g id="zone-park" class="city-zone">
+            <!-- Park scatter 1 -->
+            <ellipse cx="525" cy="128" rx="38" ry="28"
+              fill="url(#grad-park)" stroke="#39d353" stroke-width="1.2" />
+            <text x="525" y="132" text-anchor="middle" font-size="9" font-weight="700"
+              fill="rgba(57,211,83,0.9)" font-family="'Space Grotesk', sans-serif">ECO</text>
+            <!-- Park scatter 2 -->
+            <ellipse cx="622" cy="490" rx="36" ry="25"
+              fill="url(#grad-park)" stroke="#39d353" stroke-width="1.2" />
+            <text x="622" y="494" text-anchor="middle" font-size="9" font-weight="700"
+              fill="rgba(57,211,83,0.9)" font-family="'Space Grotesk', sans-serif">ECO</text>
+            <!-- Park scatter 3 (central corridor) -->
+            <ellipse cx="310" cy="488" rx="20" ry="15"
+              fill="url(#grad-park)" stroke="#39d353" stroke-width="1.2" />
+            <text x="310" y="491" text-anchor="middle" font-size="7" font-weight="700"
+              fill="rgba(57,211,83,0.9)" font-family="'Space Grotesk', sans-serif">ECO</text>
+            <!-- Park label (on largest) -->
+            <text x="525" y="148" text-anchor="middle" font-size="9" font-weight="700"
+              fill="#6ee87b" letter-spacing="0.5" font-family="'Space Grotesk', sans-serif">GREEN SPACES</text>
+          </g>
+
+          <!-- ── City Name Watermark ────────────────────────── -->
+          <text x="500" y="360" text-anchor="middle" font-size="52" font-weight="800"
+            fill="rgba(0,212,255,0.04)" letter-spacing="2"
+            font-family="'Space Grotesk', sans-serif">NEUROCITY</text>
+          <text x="500" y="405" text-anchor="middle" font-size="22" font-weight="400"
+            fill="rgba(0,212,255,0.04)" letter-spacing="6"
+            font-family="'Space Grotesk', sans-serif">2 0 5 0</text>
+
+          <!-- ── City Boundary ──────────────────────────────── -->
+          <rect x="40" y="25" width="920" height="650" rx="24"
+            fill="none" stroke="rgba(0,212,255,0.07)" stroke-width="2"
+            stroke-dasharray="12,6" />
+        </svg>
+        <!-- End SVG -->
+
+        <!-- Map instruction overlay -->
+        <div class="map-instruction" id="map-instruction" aria-live="polite">
+          <span class="map-inst-icon">→</span>
+          <span>Click or tap a zone to explore</span>
+        </div>
+      </div>
+      <!-- End map-wrapper -->
+    </div>
+  </section>
+
+  <!-- ── Zone Quick Stats ───────────────────────────────────── -->
+  <section class="section section-dark zone-overview" aria-labelledby="zones-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">City Breakdown</span>
+        <h2 class="heading-section reveal" id="zones-heading">8 Districts. One Vision.</h2>
+        <p class="reveal">Each zone is purpose-built to optimise one dimension of city life,
+          while seamlessly integrating with all others.</p>
+      </div>
+
+      <div class="grid-4 stagger-children">
+
+        <div class="zone-mini-card glass-card reveal-scale" style="border-top:3px solid #7b2fff;">
+          <span class="zone-mini-icon" aria-hidden="true">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2"/>
+              <rect x="9" y="9" width="6" height="6" rx="1"/>
+              <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
+              <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+              <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/>
+              <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
+            </svg>
+          </span>
+          <h4>AI Research Labs</h4>
+          <p>200+ startups, quantum computing, robotics</p>
+        </div>
+
+        <div class="zone-mini-card glass-card reveal-scale" style="border-top:3px solid #00d4ff;">
+          <span class="zone-mini-icon" aria-hidden="true">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </span>
+          <h4>Smart Residential</h4>
+          <p>85,000 units, AI-managed homes</p>
+        </div>
+
+        <div class="zone-mini-card glass-card reveal-scale" style="border-top:3px solid #00ff88;">
+          <span class="zone-mini-icon" aria-hidden="true">
+            <svg class="icon-svg icon-green" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </span>
+          <h4>Green Energy Hub</h4>
+          <p>15 GW solar, 320 wind turbines</p>
+        </div>
+
+        <div class="zone-mini-card glass-card reveal-scale" style="border-top:3px solid #0066ff;">
+          <span class="zone-mini-icon" aria-hidden="true">
+            <svg class="icon-svg icon-blue" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </span>
+          <h4>Transport Hub</h4>
+          <p>Hyperloop, 2.4M daily trips</p>
+        </div>
+
+        <div class="zone-mini-card glass-card reveal-scale" style="border-top:3px solid #ff6b35;">
+          <span class="zone-mini-icon" aria-hidden="true">
+            <svg class="icon-svg" style="stroke:#ff6b35;" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 9h18M9 21V9"/>
+            </svg>
+          </span>
+          <h4>Innovation Commerce</h4>
+          <p>12,000+ businesses, AED 180B GDP</p>
+        </div>
+
+        <div class="zone-mini-card glass-card reveal-scale" style="border-top:3px solid #00d4ff;">
+          <span class="zone-mini-icon" aria-hidden="true">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </span>
+          <h4>Education Campus</h4>
+          <p>8 universities, 60,000 students</p>
+        </div>
+
+        <div class="zone-mini-card glass-card reveal-scale" style="border-top:3px solid #ff2d9b;">
+          <span class="zone-mini-icon" aria-hidden="true">
+            <svg class="icon-svg" style="stroke:#ff2d9b;" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <circle cx="12" cy="16" r="0.5" fill="#ff2d9b"/>
+            </svg>
+          </span>
+          <h4>Healthcare District</h4>
+          <p>24 smart hospitals, 98.5% AI accuracy</p>
+        </div>
+
+        <div class="zone-mini-card glass-card reveal-scale" style="border-top:3px solid #39d353;">
+          <span class="zone-mini-icon" aria-hidden="true">
+            <svg class="icon-svg icon-green" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 22C2 22 8 16 12 12C16 8 22 4 22 2C22 2 14 2 10 6C6 10 2 16 2 22Z"/>
+            </svg>
+          </span>
+          <h4>Green Spaces</h4>
+          <p>35% city coverage, 180+ species</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="workforce.html">Workforce</a>
+        <a href="sustainability.html">Sustainability</a>
+        <a href="city-layout.html">City Map</a>
+      </div>
+      <p>© 2025 NeuroCity 2050 · UAE Smart City Initiative · All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- Screen-reader only helper -->
+  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;}</style>
+
+  <script src="js/main.js"></script>
+  <script src="js/scroll.js"></script>
+  <script src="js/city-map.js"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+/* ============================================================
+   NeuroCity 2050 — City Layout Page CSS
+   Map wrapper, legend, SVG zones, tooltip, zone panel
+   ============================================================ */
+
+/* ── Hero ────────────────────────────────────────────────────── */
+.map-hero {
+  min-height: 36vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(0, 212, 255, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(123, 47, 255, 0.06) 0%, transparent 60%);
+}
+
+/* ── Map Section ─────────────────────────────────────────────── */
+.map-section {
+  background: var(--color-bg-dark);
+  padding: var(--space-2xl) 0 var(--space-3xl);
+}
+
+/* ── Legend ──────────────────────────────────────────────────── */
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  justify-content: center;
+  margin-bottom: var(--space-xl);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-glass-border);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  user-select: none;
+}
+
+.legend-item:hover,
+.legend-item:focus {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+  outline: none;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Map Wrapper ─────────────────────────────────────────────── */
+.map-wrapper {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid rgba(0, 212, 255, 0.12);
+  box-shadow:
+    0 0 0 1px rgba(0, 212, 255, 0.05),
+    0 32px 80px rgba(0, 0, 0, 0.6),
+    inset 0 0 40px rgba(0, 212, 255, 0.02);
+}
+
+#city-map {
+  width: 100%;
+  display: block;
+  background: transparent;
+}
+
+/* ── Zone Groups (SVG) ───────────────────────────────────────── */
+.city-zone {
+  cursor: pointer;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.city-zone rect,
+.city-zone ellipse,
+.city-zone path {
+  transition: fill-opacity 0.2s ease, stroke-opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.city-zone:hover rect,
+.city-zone:hover ellipse {
+  fill-opacity: 1.4;
+  stroke-width: 2.5;
+}
+
+.city-zone:hover {
+  filter: brightness(1.4) drop-shadow(0 0 12px rgba(0, 212, 255, 0.5));
+}
+
+.city-zone:focus {
+  outline: none;
+  filter: brightness(1.5) drop-shadow(0 0 16px rgba(0, 212, 255, 0.7));
+}
+
+/* ── Compass ─────────────────────────────────────────────────── */
+.map-compass {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.compass-n {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: rgba(0, 212, 255, 0.6);
+  letter-spacing: 0.1em;
+}
+
+.compass-arrow {
+  font-size: 1.1rem;
+  color: rgba(0, 212, 255, 0.5);
+  line-height: 1;
+}
+
+/* ── Map Instruction ─────────────────────────────────────────── */
+.map-instruction {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 8px 18px;
+  background: rgba(10, 10, 20, 0.8);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xsmall);
+  color: var(--color-text-muted);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.5s ease;
+  z-index: 10;
+}
+
+.map-inst-icon {
+  font-size: 0.9rem;
+}
+
+/* ── Tooltip (injected by JS) ────────────────────────────────── */
+#map-tooltip {
+  position: fixed;
+  padding: 10px 14px;
+  background: rgba(8, 8, 20, 0.93);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-small);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 9500;
+  max-width: 220px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+#map-tooltip.visible {
+  opacity: 1;
+}
+
+.tooltip-icon {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+.tooltip-name {
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-size: 0.85rem;
+  margin-bottom: 3px;
+}
+
+.tooltip-hint {
+  font-size: 0.7rem;
+  color: var(--color-neon-cyan);
+  opacity: 0.75;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* ── Zone Panel (injected by JS) ─────────────────────────────── */
+#zone-panel {
+  position: fixed;
+  right: 0;
+  top: 66px; /* nav height */
+  bottom: 0;
+  width: 360px;
+  background: rgba(6, 6, 18, 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-left: 1px solid var(--color-glass-border);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 900;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#zone-panel.open {
+  transform: translateX(0);
+}
+
+.zone-panel-accent {
+  height: 4px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.zone-panel-body {
+  padding: var(--space-xl);
+  position: relative;
+}
+
+.zone-panel-close {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--color-glass-border);
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.zone-panel-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-text-primary);
+}
+
+.panel-icon {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-md);
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.panel-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-lg);
+  padding-right: var(--space-2xl);
+  line-height: 1.2;
+}
+
+.panel-description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+  line-height: 1.8;
+  margin-bottom: var(--space-xl);
+}
+
+.panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-glass-border);
+}
+
+.panel-stat {
+  text-align: center;
+}
+
+.panel-stat-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-neon-cyan);
+  text-shadow: var(--glow-cyan);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.panel-stat-label {
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+}
+
+/* ── Zone Overlay (mobile backdrop, injected by JS) ──────────── */
+#zone-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 899;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#zone-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── Zone Overview Cards ─────────────────────────────────────── */
+.zone-overview {
+  background: var(--color-bg-dark);
+}
+
+.zone-mini-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+}
+
+.zone-mini-icon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: var(--space-sm);
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.2));
+}
+
+.zone-mini-card h4 {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.zone-mini-card p {
+  font-size: var(--font-size-xsmall);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Panel takes full width on mobile */
+  #zone-panel {
+    width: 100%;
+    top: 0;
+    border-left: none;
+    border-top: 1px solid var(--color-glass-border);
+  }
+
+  .map-compass { display: none; }
+
+  .map-instruction {
+    bottom: var(--space-sm);
+    font-size: 0.65rem;
+    padding: 6px 12px;
+  }
+
+  .legend-item {
+    font-size: var(--font-size-xsmall);
+    padding: 5px 10px;
+  }
+
+  .panel-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .panel-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .panel-name { font-size: 1.2rem; }
+}
